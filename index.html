@@ -300,6 +300,20 @@ img,video,svg,canvas,iframe{max-width:100%!important}
 @media(max-width:620px){.real-gallery{grid-template-columns:1fr;gap:18px}.photo-open{height:340px}.hero-media img{object-position:center top!important}.gallery-filters{gap:8px}.gallery-filter{padding:9px 17px}}
 @media(prefers-reduced-motion:reduce){.photo-open img{transition:none}}
 </style>
+<style id="sunset-hero-preview">
+/* Reversible sunset treatment; original photograph remains unchanged. */
+.hero-media img{filter:hue-rotate(165deg) saturate(.88) sepia(.22) brightness(.97) contrast(1.04)}
+.hero-media:after{background:
+ linear-gradient(90deg,rgba(13,22,36,.86) 0%,rgba(42,25,43,.62) 38%,rgba(72,32,40,.51) 72%,rgba(70,31,25,.51) 100%),
+ radial-gradient(ellipse at 84% 10%,rgba(238,156,86,.24),transparent 65%),
+ linear-gradient(0deg,rgba(21,22,34,.56),transparent 62%)}
+.hero-content h1,.hero-content p{text-shadow:0 2px 18px rgba(24,13,20,.5)}
+@media(max-width:980px){
+ .hero-media:after{background:
+ linear-gradient(180deg,rgba(112,53,43,.24),rgba(52,28,42,.83) 55%,rgba(13,22,36,.97)),
+ radial-gradient(ellipse at 84% 10%,rgba(238,156,86,.26),transparent 65%)}
+}
+</style>
 </head>
 <body>
 <header id="siteHeader">
