@@ -504,8 +504,9 @@ img,video,svg,canvas,iframe{max-width:100%!important}
         headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify(payload)
       });
-      const result=await response.json().catch(()=>({}));
-      if(!response.ok || result.success===false) throw new Error('send failed');
+      const result=await response.json();
+      const acknowledged=result?.success===true || result?.success==='true';
+      if(!response.ok || !acknowledged) throw new Error('send failed');
 
       status.textContent='הפנייה נשלחה בהצלחה. תודה!';
       status.className='form-status success';
